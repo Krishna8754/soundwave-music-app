@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: soundwave-music-app
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN1_USER
+        sync: false
+      - key: ADMIN1_PASS
+        sync: false
+      - key: ADMIN2_USER
+        sync: false
+      - key: ADMIN2_PASS
+        sync: false
