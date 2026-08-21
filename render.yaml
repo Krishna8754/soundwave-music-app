@@ -9,9 +9,9 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
-      - key: ADMIN1_USER
+      - key: ADMIN_USER
         sync: false
-      - key: ADMIN1_PASS
+      - key: ADMIN_PASS
         sync: false
       - key: ADMIN2_USER
         sync: false
