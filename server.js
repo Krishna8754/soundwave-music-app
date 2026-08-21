@@ -10,7 +10,7 @@ const uploadDir = path.join(__dirname, "uploads");
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const ADMIN1_USER = process.env.ADMIN1_USER || "admin1";
-const ADMIN1_PASS = process.env.ADMIN1_PASS || "change-me-1";
+const ADMIN1_PASS = process.env.ADMIN1_PASS || "875596";
 const ADMIN2_USER = process.env.ADMIN2_USER || "admin2";
 const ADMIN2_PASS = process.env.ADMIN2_PASS || "change-me-2";
 
