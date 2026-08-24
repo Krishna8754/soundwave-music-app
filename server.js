@@ -68,7 +68,11 @@ app.get("/api/me", (req, res) => {
 app.get("/api/songs", (_, res) => {
   const songs = fs.readdirSync(uploadDir)
     .filter(f => /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(f))
-    .map(f => ({ title: f.replace(/^\d+-/, ""), url: "/uploads/" + encodeURIComponent(f) }));
+    .map(f => ({
+      name: f,
+      title: f.replace(/^\d+-/, ""),
+      url: "/uploads/" + encodeURIComponent(f)
+    }));
   res.json(songs);
 });
 
@@ -79,7 +83,8 @@ app.post("/api/upload", requireAdmin, upload.single("song"), (req, res) => {
 app.delete("/api/songs/:name", requireAdmin, (req, res) => {
   const filename = path.basename(req.params.name);
   const full = path.join(uploadDir, filename);
-  if (fs.existsSync(full)) fs.unlinkSync(full);
+  if (!fs.existsSync(full)) return res.status(404).json({ error: "Song not found." });
+  fs.unlinkSync(full);
   res.json({ ok: true });
 });
 
